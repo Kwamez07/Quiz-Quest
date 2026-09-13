@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Quest - Ultimate Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="stars"></div>
+        <div class="nebula"></div>
+        <div class="nebula"></div>
+    </div>
+
+    <div class="game-container">
+        <!-- Start Screen -->
+        <div class="screen start-screen" id="startScreen">
+            <h1 class="game-title">Quiz Quest</h1>
+            
+            <div class="player-stats">
+                <div class="stat-card">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value" id="playerLevel">1</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">XP</div>
+                    <div class="stat-value" id="playerXP">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">High Score</div>
+                    <div class="stat-value" id="highScoreDisplay">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Achievements</div>
+                    <div class="stat-value" id="achievementCount">0</div>
+                </div>
+            </div>
+
+            <div class="game-modes">
+                <div class="mode-card" onclick="selectGameMode('classic')">
+                    <div class="mode-icon">🎯</div>
+                    <div class="mode-name">Classic</div>
+                    <div class="mode-desc">10 questions, 15 seconds each</div>
+                </div>
+                <div class="mode-card" onclick="selectGameMode('timeAttack')">
+                    <div class="mode-icon">⚡</div>
+                    <div class="mode-name">Time Attack</div>
+                    <div class="mode-desc">Answer as many as possible in 60 seconds</div>
+                </div>
+                <div class="mode-card" onclick="selectGameMode('survival')">
+                    <div class="mode-icon">🛡️</div>
+                    <div class="mode-name">Survival</div>
+                    <div class="mode-desc">3 lives, questions get harder</div>
+                </div>
+                <div class="mode-card" onclick="selectGameMode('challenge')">
+                    <div class="mode-icon">🏆</div>
+                    <div class="mode-name">Daily Challenge</div>
+                    <div class="mode-desc">Special questions, bonus rewards</div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="showProfile()">View Profile</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen quiz-screen hidden" id="quizScreen">
+            <div class="quiz-header">
+                <div class="score-display">Score: <span id="currentScore">0</span></div>
+                <div class="streak-display">
+                    🔥 <span id="streakCount">0</span> Streak
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+                <div class="timer-container">
+                    <div class="timer-circle" id="timer">
+                        <span id="timerText">15</span>
+                    </div>
+                </div>
+                <h2 class="question" id="questionText"></h2>
+            </div>
+
+            <div class="lifelines">
+                <div class="lifeline" id="fiftyFifty" onclick="useFiftyFifty()">
+                    50/50 <span class="lifeline-count" id="fiftyCount">3</span>
+                </div>
+                <div class="lifeline" id="extraTime" onclick="useExtraTime()">
+                    ⏰ +10s <span class="lifeline-count" id="timeCount">3</span>
+                </div>
+                <div class="lifeline" id="skip" onclick="useSkip()">
+                    ⏭️ Skip <span class="lifeline-count" id="skipCount">2</span>
+                </div>
+            </div>
+
+            <div class="options-container" id="optionsContainer"></div>
+
+            <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="screen result-screen hidden" id="resultScreen">
+            <h2 class="result-title">Quest Complete!</h2>
+            
+            <div class="result-stats">
+                <div class="result-stat">
+                    <div class="result-stat-value" id="finalScore">0</div>
+                    <div class="result-stat-label">Score</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="accuracy">0%</div>
+                    <div class="result-stat-label">Accuracy</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="bestStreak">0</div>
+                    <div class="result-stat-label">Best Streak</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="xpGained">+0</div>
+                    <div class="result-stat-label">XP Gained</div>
+                </div>
+            </div>
+
+            <div class="new-achievements" id="newAchievements" style="display: none;">
+                <h3 style="color: #ffd700; margin-bottom: 10px;">🏆 New Achievements!</h3>
+                <div class="achievement-list" id="achievementList"></div>
+            </div>
+
+            <button class="btn" onclick="playAgain()">Play Again</button>
+            <button class="btn" onclick="backToMenu()">Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div class="achievements-popup" id="achievementPopup">
+        <div class="achievement-title">🏆 Achievement Unlocked!</div>
+        <div class="achievement-desc" id="achievementDesc"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
